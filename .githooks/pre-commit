@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# pre-commit hook to run yarn build
+
+echo "⏳ Running 'yarn build' before commit..."
+
+# Execute yarn build
+yarn build
+
+# Capture the exit status
+status=$?
+
+if [ $status -ne 0 ]; then
+    echo "❌ Error: 'yarn build' failed. Commit has been aborted."
+    echo "Please fix the errors and try committing again."
+    exit 1
+fi
+
+echo "✅ 'yarn build' successful. Proceeding with commit..."
+exit 0
